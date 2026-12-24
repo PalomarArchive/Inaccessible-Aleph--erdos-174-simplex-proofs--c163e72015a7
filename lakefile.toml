@@ -1,0 +1,18 @@
+name = "erdos_174_simplex_proofs"
+version = "0.1.0"
+defaultTargets = ["Erdos174SimplexProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Erdos174SimplexProofs"
+srcDir = "."
+globs = ["Erdos174SimplexProofs.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

@@ -1,0 +1,139 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 174: every non-degenerate simplex is Ramsey"
+  description: >-
+    Proves that every non-degenerate simplex (finite affinely independent point set in ℝⁿ) is
+    Euclidean Ramsey (Frankl–Rödl, 1990). The formalisation follows Karamanlis (2022), embedding
+    every non-degenerate simplex isometrically into a 2^t-regular polygonal torus via Gram-matrix
+    regular expansion, 1D arc δ-approximation, and Frankl–Pach–Reiher–Rödl almost-regular
+    decomposition, and proves that every 2^t-regular polygonal torus is Ramsey via a
+    self-contained finite-witness version of Kříž's (1991) single-pair orbit-gluing theorem.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 174"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/174"
+    type: "web discussion"
+    location: "Problem 174"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 174 on characterising Euclidean Ramsey sets and records the
+      Frankl–Rödl (1990) simplex theorem.
+  - title: "A partition property of simplices in Euclidean space"
+    authors:
+      - "Peter Frankl"
+      - "Vojtěch Rödl"
+    id: "https://doi.org/10.1090/S0894-0347-1990-1020148-2"
+    type: "paper"
+    location: "Main Theorem (J. Amer. Math. Soc. 3(1), 1990, pp. 1–7)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original proof that every finite non-degenerate simplex in Euclidean space is Ramsey.
+  - title: "Permutation groups in Euclidean Ramsey theory"
+    authors:
+      - "Igor Kříž"
+    id: "https://doi.org/10.1090/S0002-9939-1991-1076544-7"
+    type: "paper"
+    location: "Orbit-gluing theorem for regular polygons (Proc. Amer. Math. Soc. 112(3), 1991, pp. 899–907)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Provides the E-Ramsey orbit-gluing engine used here in its index-2 (power-of-two polygon)
+      specialisation.
+  - title: "Simplices and Regular Polygonal Tori in Euclidean Ramsey Theory"
+    authors:
+      - "Miltiadis Karamanlis"
+    id: "https://arxiv.org/abs/2105.07689"
+    type: "paper"
+    location: "Theorem 1.2 (Electron. J. Combin. 29(3), 2022, #P3.66)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Provides the isometric embedding of every non-degenerate simplex into a regular polygonal
+      torus, adapted here to 2^t-regular polygonal tori.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/174.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/174.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos174.IsRamsey` and `Erdos174.erdos_174.variants.simplex` verbatim from this
+      file at commit e1528c85.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "05D10"
+    - "52C10"
+
+status:
+  scope: >-
+    Complete sorry-free proof of `Erdos174.erdos_174.variants.simplex` across five Lean 4
+    modules (`RamseyClosure`, `SimplexGram`, `RegularPolygonRamsey`, `SimplexEmbed`, and
+    `Simplex.Solution`), covering empty, singleton, and general non-degenerate simplices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos174.erdos_174.variants.simplex"
+      file: "Erdos174SimplexProofs/Simplex/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos174SimplexProofs/Simplex/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Literature alignment, multi-module architecture, Mathlib v4.36.0 API verification,
+        proof authoring, and red-team auditing conducted with Antigravity under strict Lean 4
+        compiler verification (`-Dwarn.sorry=true -DwarningAsError=true`), directed and reviewed
+        by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Frankl–Rödl (1990), Kříž (1991),
+    and Karamanlis (2022).
+
+fidelity:
+  divergences: >-
+    None. `Erdos174.IsRamsey` and `Erdos174.erdos_174.variants.simplex` are copied verbatim from
+    upstream `FormalConjectures/ErdosProblems/174.lean` at commit e1528c85.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true -Dpp.unicode.fun=true
+    -DautoImplicit=false -DrelaxedAutoImplicit=false`) and `#print axioms`. No independent human
+    peer review is claimed.
+
+alignment:
+  namespace: "Erdos174"
+  statements:
+    - source: >-
+        Frankl–Rödl (1990): Every finite non-degenerate simplex in Euclidean space is Ramsey.
+      lean: "Erdos174.erdos_174.variants.simplex"
+      module: "Erdos174SimplexProofs.Simplex.Solution"
+      status: "proved"

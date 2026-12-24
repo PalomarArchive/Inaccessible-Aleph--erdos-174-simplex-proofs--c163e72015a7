@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos174SimplexProofs.Simplex.Challenge",
+  "solution_module": "Erdos174SimplexProofs.Simplex.Solution",
+  "theorem_names": [
+    "Erdos174.erdos_174.variants.simplex"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
